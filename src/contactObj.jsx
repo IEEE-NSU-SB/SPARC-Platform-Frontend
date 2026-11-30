@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 
+
 const STYLE_ID = 'sparc-contact-styles';
 
 const CSS = `
@@ -168,6 +169,49 @@ const CSS = `
   width: 17px;
   height: 17px;
 }
+.contact-badge-icon {
+  position: relative;
+  isolation: isolate;
+  animation: icon-glow 2s ease-in-out infinite;
+  box-shadow:
+    0 0 8px rgba(225, 29, 72, 0.4),
+    0 0 18px rgba(225, 29, 72, 0.25);
+}
+
+/* Outer glowing circle */
+.contact-badge-icon::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(225, 29, 72, 0.5);
+  border-radius: 50%;
+  animation: circle-pulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes icon-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(225, 29, 72, 0.3),
+      0 0 15px rgba(225, 29, 72, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 14px rgba(225, 29, 72, 0.7),
+      0 0 30px rgba(225, 29, 72, 0.45);
+  }
+}
+
+@keyframes circle-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
 
 .contact-card-name {
   margin: 0;
@@ -202,17 +246,38 @@ const CSS = `
 }
 
 .contact-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   display: inline-flex;
   align-items: center;
   gap: 9px;
   padding: 12px 18px;
+
   border-radius: 10px;
   font: 500 14px "Space Grotesk", Inter, sans-serif;
   color: var(--contact-ink);
   background: rgba(225,29,72,.05);
   border: 1px solid var(--contact-line);
-  transition: all .3s ease;
-  text-decoration : none;
+
+  text-decoration: none;
+  transition: color .3s ease,
+              transform .3s ease,
+              box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+
+.contact-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--contact-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+  z-index: -1;
 }
 
 .contact-btn svg {
@@ -220,12 +285,16 @@ const CSS = `
   height: 18px;
 }
 
+/* Hover effect */
 .contact-btn:hover {
   color: #fff;
-  background: var(--contact-red);
   border-color: var(--contact-red);
   transform: translateY(-3px);
   box-shadow: 0 12px 26px -10px rgba(225,29,72,.6);
+}
+
+.contact-btn:hover::before {
+  transform: scaleX(1);
 }
 
 .contact-card-meta {
@@ -245,25 +314,7 @@ const CSS = `
   position: relative;
   min-height: 260px;
   overflow: hidden;
-  background:
-    radial-gradient(
-      120% 90% at 70% 20%,
-      #ffb3c4 0,
-      #e11d48 48%,
-      #4a0a1b 100%
-    );
-}
-
-.contact-card-photo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    #fff 0,
-    rgba(255,255,255,0) 42%
-  );
+  background: #e11d48;
 }
 
 .contact-card-photo img {
@@ -276,18 +327,36 @@ const CSS = `
   object-position: 50% 8%;
 }
 
-.contact-photo-placeholder {
+/* Red overlay */
+.contact-card-photo::after {
+  content: "";
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(225, 29, 72, 0.15),
+    rgba(225, 29, 72, 0.35)
+  );
+
+  mix-blend-mode: multiply;
 }
 
-.contact-photo-placeholder svg {
-  width: 70%;
-  max-width: 260px;
-  height: auto;
-  opacity: .55;
+/* White fade */
+.contact-card-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
 }
 
 /* Venue section */
@@ -370,32 +439,65 @@ const CSS = `
 }
 
 .contact-directions {
-    display:inline-flex;
-    gap:8px;
-    padding:11px 22px;
-    border:1px solid var(--red);
-    background:rgb(161, 81, 81);
-    color:#fff;
-    font:600 12px Inter;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    border-radius:10px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+
+    border: 1px solid var(--red);
+    background: rgb(161, 81, 81);
+    color: #fff;
+
+    font: 600 12px Inter;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border-radius: 10px;
     text-decoration: none;
+
+    transition: color .3s ease,
+                transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
 }
 
+/* Sliding background */
+.contact-directions::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--contact-red);
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+
+    z-index: -1;
+}
+
+/* Hover animation */
 .contact-directions:hover {
-  color: #fff;
-  background: var(--contact-red);
-  border-color: var(--contact-red);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px -10px rgba(225,29,72,.6);
+    color: #fff;
+    border-color: var(--contact-red);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -10px rgba(225,29,72,.6);
 }
+
+.contact-directions:hover::before {
+    transform: scaleX(1);
+}
+
+/* Solid button */
 .contact-directions.solid {
-  background:var(--red);
-  box-shadow:0 0 22px rgba(225,29,72,.45);
+    background: var(--red);
+    box-shadow: 0 0 22px rgba(225,29,72,.45);
 }
+
 .contact-directions.solid:hover {
-  background:var(--red2);
+    background: var(--red);
 }
 
 /* Responsive design */
@@ -415,7 +517,7 @@ const CSS = `
   }
 
   .contact-directions {
-    justify-self: start;
+    justify-self: end;
   }
 }
 
@@ -443,17 +545,17 @@ const CSS = `
 }
 
 @media (max-width: 520px) {
-  .contact-countdown {
-    gap: 6px;
-  }
+  // .contact-countdown {
+  //   gap: 6px;
+  // }
 
-  .contact-countdown > div {
-    min-width: 62px;
-  }
+  // .contact-countdown > div {
+  //   min-width: 62px;
+  // }
 
-  .contact-countdown b {
-    font-size: 22px;
-  }
+  // .contact-countdown b {
+  //   font-size: 22px;
+  // }
 
   .contact-actions {
     gap: 8px;
@@ -475,13 +577,24 @@ const CSS = `
 
 const TEAM = [
   {
+    role: "IEEE Chair",
+    first: "Chair",
+    last: "Name",
+    bio: "For official queries, partnerships and sponsorship discussions with IEEE NSU Student Branch.",
+    email: "ambassador34@gmail.com",
+    phone: "01756236486",
+    facebook: "",
+    photo: '/assets/why-37.jpg'
+  },
+  {
     role: "Lead Ambassador",
     first: "Ambassador",
     last: "Name",
     bio: "Your first point of contact for the campus ambassador program, university visits and SPARC 2026 updates.",
     email: "ambassador34@gmail.com",
     phone: "01756236486",
-    photo: ""
+    facebook: "",
+    photo: '/assets/why-37.jpg'
   },
   {
     role: "Lead Ambassador",
@@ -490,17 +603,9 @@ const TEAM = [
     bio: "Reach out for registration help, group participation and campus coordination ahead of the conclave.",
     email: "ambassador34@gmail.com",
     phone: "01756236486",
-    photo: ""
-  },
-  {
-    role: "IEEE Chair",
-    first: "Chair",
-    last: "Name",
-    bio: "For official queries, partnerships and sponsorship discussions with IEEE NSU Student Branch.",
-    email: "ambassador34@gmail.com",
-    phone: "01756236486",
-    photo: ""
-  }
+    facebook: "",
+    photo: '/assets/why-37.jpg'
+  } 
 ];
 
 function getPhoneNumber(phone) {
@@ -565,22 +670,14 @@ function TeamCard({ person }) {
             <span>Call</span>
           </a>
 
-          <a
-            className="contact-btn"
-            href={`https://wa.me/${whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z" />
+          <a className="contact-btn" href={person.facebook} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.7-4.5 4.7v1.7H6.9V13h2.7v8h3.9z" />
             </svg>
-            <span>Message</span>
+            <span>Facebook</span>
           </a>
         </div>
 
-        <div className="contact-card-meta">
-          <b>{person.email}</b> · {person.phone}
-        </div>
       </div>
 
       <div className="contact-card-photo">
