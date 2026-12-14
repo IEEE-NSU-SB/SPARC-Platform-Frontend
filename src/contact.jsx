@@ -20,22 +20,6 @@ export default function Contact() {
               </p>
             </div>
           </section>
-      {/* <section
-        className="page-hero"
-        aria-labelledby="page-title"
-        style={{ minHeight: '50vh' }}
-      >
-        <div className="in">
-          <h1 id="page-title" data-star-avoid>
-            Contact Us
-          </h1>
-
-          <p data-star-avoid>
-            Get in Touch with the SPARC Team
-          </p>
-        </div>
-      </section> */}
-
       <ContactObj />
     </>
   );

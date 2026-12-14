@@ -15,64 +15,6 @@ const CSS = `
   font-family: Inter, system-ui, sans-serif;
   color: var(--contact-ink);
 }
-
-/* Hero description and countdown */
-
-.contact-intro {
-  text-align: center;
-  padding: 10px 24px 30px;
-  color: #f6e9ec;
-}
-
-.contact-intro h1 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(30px, 5vw, 46px);
-  margin: 6px 0 10px;
-  font-weight: 700;
-}
-
-.contact-intro .contact-lead {
-  max-width: 560px;
-  margin: 0 auto 26px;
-  color: #d9bcc4;
-  line-height: 1.7;
-}
-
-.contact-countdown {
-  display: inline-flex;
-  gap: 10px;
-}
-
-.contact-countdown > div {
-  min-width: 78px;
-  padding: 12px 8px;
-  border: 1px solid #5a1a30;
-  border-radius: 8px;
-  background: rgba(255,255,255,.04);
-}
-
-.contact-countdown b {
-  display: block;
-  font: 700 28px "Space Grotesk", sans-serif;
-  color: var(--contact-red);
-  line-height: 1.1;
-}
-
-.contact-countdown span {
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #d9bcc4;
-}
-
-.contact-countdown-label {
-  margin-top: 14px;
-  font-size: 12px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #b88a97;
-}
-
 /* Main content */
 
 .contact-content {
@@ -290,7 +232,6 @@ const CSS = `
   color: #fff;
   border-color: var(--contact-red);
   transform: translateY(-3px);
-  box-shadow: 0 12px 26px -10px rgba(225,29,72,.6);
 }
 
 .contact-btn:hover::before {
@@ -449,7 +390,6 @@ const CSS = `
     padding: 11px 22px;
 
     border: 1px solid var(--red);
-    background: rgb(161, 81, 81);
     color: #fff;
 
     font: 600 12px Inter;
@@ -483,7 +423,6 @@ const CSS = `
     color: #fff;
     border-color: var(--contact-red);
     transform: translateY(-3px);
-    box-shadow: 0 12px 26px -10px rgba(225,29,72,.6);
 }
 
 .contact-directions:hover::before {
@@ -494,10 +433,6 @@ const CSS = `
 .contact-directions.solid {
     background: var(--red);
     box-shadow: 0 0 22px rgba(225,29,72,.45);
-}
-
-.contact-directions.solid:hover {
-    background: var(--red);
 }
 
 /* Responsive design */
@@ -517,7 +452,7 @@ const CSS = `
   }
 
   .contact-directions {
-    justify-self: end;
+    justify-self: start;
   }
 }
 
@@ -545,18 +480,6 @@ const CSS = `
 }
 
 @media (max-width: 520px) {
-  // .contact-countdown {
-  //   gap: 6px;
-  // }
-
-  // .contact-countdown > div {
-  //   min-width: 62px;
-  // }
-
-  // .contact-countdown b {
-  //   font-size: 22px;
-  // }
-
   .contact-actions {
     gap: 8px;
   }
@@ -700,15 +623,6 @@ function TeamCard({ person }) {
 }
 
 export default function ContactObj() {
-  const targetDate = new Date("2026-12-29T09:00:00+06:00").getTime();
-
-  const [countdown, setCountdown] = useState({
-    days: "--",
-    hours: "--",
-    minutes: "--",
-    seconds: "--"
-  });
-
   useEffect(() => {
     if (typeof document === "undefined") return;
 
@@ -719,82 +633,8 @@ export default function ContactObj() {
       document.head.appendChild(styleTag);
     }
   }, []);
-
-  useEffect(() => {
-    const updateCountdown = () => {
-      const difference = targetDate - Date.now();
-
-      if (difference <= 0) {
-        setCountdown({
-          days: "0",
-          hours: "00",
-          minutes: "00",
-          seconds: "00"
-        });
-        return;
-      }
-
-      const totalSeconds = Math.floor(difference / 1000);
-
-      const pad = (number) =>
-        number < 10 ? `0${number}` : `${number}`;
-
-      setCountdown({
-        days: Math.floor(totalSeconds / 86400),
-        hours: pad(Math.floor((totalSeconds % 86400) / 3600)),
-        minutes: pad(Math.floor((totalSeconds % 3600) / 60)),
-        seconds: pad(totalSeconds % 60)
-      });
-    };
-
-    updateCountdown();
-
-    const interval = setInterval(updateCountdown, 1000);
-
-    return () => clearInterval(interval);
-  }, [targetDate]);
-
   return (
     <div className="contact-obj">
-
-      {/* Hero description and countdown */}
-{/* 
-      <div className="contact-intro">
-        <h1>Get in touch</h1>
-
-        <p className="contact-lead">
-          Questions about registration, sponsorship, speakers or the
-          ambassador program? Reach our lead ambassadors and the IEEE
-          chair directly.
-        </p>
-
-        <div className="contact-countdown">
-          <div>
-            <b>{countdown.days}</b>
-            <span>Days</span>
-          </div>
-
-          <div>
-            <b>{countdown.hours}</b>
-            <span>Hours</span>
-          </div>
-
-          <div>
-            <b>{countdown.minutes}</b>
-            <span>Mins</span>
-          </div>
-
-          <div>
-            <b>{countdown.seconds}</b>
-            <span>Secs</span>
-          </div>
-        </div>
-
-        <div className="contact-countdown-label">
-          Until SPARC 2026 · December 29, 2026
-        </div>
-      </div> */}
-
       {/* Team section and venue */}
 
       <section className="contact-content">
